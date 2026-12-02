@@ -427,7 +427,7 @@
             <li>~36k objects/sec parse, write, re-parse</li>
           </ul>
           <div class="eco-card-code">
-            <code>npm i @idfkit/core @idfkit/schemas</code>
+            <code>npm i @idfkit/idfkit</code>
           </div>
           <div class="eco-card-links">
             <a href="https://developers.idfkit.com/" class="eco-card-link" target="_blank" rel="noopener">
@@ -491,7 +491,7 @@
             <li>rewriteUrl hook for your own proxy</li>
           </ul>
           <div class="eco-card-code">
-            <code>npm i @idfkit/weather</code>
+            <code>npm i @idfkit/idfkit @idfkit/weather</code>
           </div>
           <div class="eco-card-links">
             <a href="https://developers.idfkit.com/weather/downloads/" class="eco-card-link" target="_blank" rel="noopener">
@@ -768,9 +768,10 @@
 <span class="code-keyword">pip install</span> idfkit
 
 <span class="code-comment"># Load a model</span>
-<span class="code-keyword">from</span> idfkit <span class="code-keyword">import</span> load
+<span class="code-keyword">from</span> idfkit <span class="code-keyword">import</span> load_idf
+<span class="code-keyword">from</span> idfkit.simulation <span class="code-keyword">import</span> simulate
 
-model = load(<span class="code-string">"building.idf"</span>)
+model = load_idf(<span class="code-string">"building.idf"</span>)
 
 <span class="code-comment"># O(1) lookup by name</span>
 zone = model[<span class="code-string">"Zone"</span>][<span class="code-string">"Office_Floor_1"</span>]
@@ -780,8 +781,8 @@ zone.name = <span class="code-string">"Main_Office"</span>
 <span class="code-comment"># ^ All referencing objects update automatically</span>
 
 <span class="code-comment"># Run simulation</span>
-results = model.simulate()
-<span class="code-keyword">print</span>(results.summary())</code></pre>
+result = simulate(model, <span class="code-string">"weather.epw"</span>)
+<span class="code-keyword">print</span>(result.success, result.runtime_seconds)</code></pre>
           </div>
         </div>
 
@@ -794,10 +795,10 @@ results = model.simulate()
               <span class="code-filename">quickstart.ts</span>
             </div>
             <pre><code><span class="code-comment">// Install</span>
-<span class="code-keyword">npm install</span> @idfkit/core @idfkit/schemas
+<span class="code-keyword">npm install</span> @idfkit/idfkit &amp;&amp; <span class="code-keyword">npm install</span> --save-dev @idfkit/types-v26-1
 
-<span class="code-keyword">import</span> { loadIdf, saveIdf } <span class="code-keyword">from</span> <span class="code-string">'@idfkit/core/node'</span>;
-<span class="code-keyword">import type</span> { TypeMap } <span class="code-keyword">from</span> <span class="code-string">'@idfkit/core/types/v26-1'</span>;
+<span class="code-keyword">import</span> { loadIdf, saveIdf } <span class="code-keyword">from</span> <span class="code-string">'@idfkit/idfkit/node'</span>;
+<span class="code-keyword">import type</span> { TypeMap } <span class="code-keyword">from</span> <span class="code-string">'@idfkit/types-v26-1'</span>;
 <span class="code-keyword">import</span> { createEnergyPlus } <span class="code-keyword">from</span> <span class="code-string">'@idfkit/engine'</span>;
 
 <span class="code-keyword">const</span> doc = <span class="code-keyword">await</span> loadIdf&lt;TypeMap&gt;(<span class="code-string">'building.idf'</span>);
